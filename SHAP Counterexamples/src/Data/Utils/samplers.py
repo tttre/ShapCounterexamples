@@ -65,4 +65,27 @@ def causal_house_sampler(N, rng, fixed=None):
         "location": location,
     }
 
+### Causal Image Sampler
+def causal_image_sampler(N, img_size, rng, fixed=None):
+    #Intervention Assignment Function
+    fixed = {} if fixed is None else fixed
+    def assign(name, natural_values):
+        if name in fixed:
+            return np.full(N, fixed[name])
+        return natural_values
+
+    # Background binary B
+    B = assign("background",rng.binomial(n=1, p=0.5, size=N))
+
+    # Shape mask
+    S = assign("shape",rng.choice([0,1], size=N))
+
+    # Illumination
+    L = assign("illumination",rng.choice([0.7,1.0,1.3], size = N))
+
+    # Exposure
+    E = assign("exposure",1 - 0.5*(L-1))
+
+    return {"shape": S, "background": B, "illumination": L, "exposure": E}
+
 ### --------------------------------
