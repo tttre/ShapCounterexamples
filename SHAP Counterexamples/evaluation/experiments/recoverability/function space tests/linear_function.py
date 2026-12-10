@@ -30,10 +30,9 @@ def two_feature_sampler(N, rng, fixed=None):
         "X2": X2,
     }
 
-### Linear Test Function: f(X1,X2) = c_0*1 + c_1*X1 + c_2*3*X2
+### Linear Test Function: f(X1,X2) = c_1*X1 + c_2*3*X2
 ### Basis Functions: (1,X1,X_2), Input: (x1,x2) = (1,1)
 lin_basis = [
-    lambda features: np.ones_like(features["X1"]),
     lambda features: features["X1"],
     lambda features: features["X2"],
 ]
@@ -48,7 +47,6 @@ if np.linalg.matrix_rank(lin_A) == lin_A.shape[0]:
     print("Linear A is full row rank")
 else:
     print("Linear A is not full row rank")
-
 
 ### Dummy CIE X_1 = 100 -> X_1 = 10000, Membership Test
 d = np.array([
@@ -66,11 +64,11 @@ tolerance = atol + rtol * np.linalg.norm(d)
 recoverable = residual <= tolerance
 print("d is in row space within tolerance:", recoverable)
 
-### Reconstruction Check on dummy linear function with (c_0,c_1,c_2) = (1,2,3)
+### Reconstruction Check on dummy linear function with (c_1,c_2) = (2,3)
 ### Dummy Linear Function
-coeff_vector = np.array([1,2,3])
+coeff_vector = np.array([2,3])
 def linear_function(features):
-    return 1 + 2 * features["X1"] + 3 * features["X2"]
+    return 2 * features["X1"] + 3 * features["X2"]
 ### Actual CIE for dummy function f
 CIE = np.dot(coeff_vector, d)
 print("Actual CIE for dummy function f =", CIE)
